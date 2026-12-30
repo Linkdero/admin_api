@@ -47,6 +47,8 @@ class Modulo extends Model
      */
     public function subModulos(): HasMany
     {
-        return $this->hasMany(SubModulo::class, 'modulo_id', 'modulo_id');
+        return $this->hasMany(SubModulo::class, 'modulo_id', 'modulo_id')
+            ->orderBy('sub_modulo_orden')
+            ->orderBy('sub_modulo_nombre');
     }
 }

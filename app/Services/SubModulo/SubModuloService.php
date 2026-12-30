@@ -16,6 +16,7 @@ class SubModuloService
     {
         return SubModulo::query()
             ->when($moduloId, fn ($query) => $query->where('modulo_id', $moduloId))
+            ->orderBy('sub_modulo_orden')
             ->orderBy('sub_modulo_nombre')
             ->get();
     }
