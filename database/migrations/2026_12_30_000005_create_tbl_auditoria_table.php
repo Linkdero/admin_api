@@ -33,26 +33,42 @@ return new class extends Migration
                 ->references('usuario_id')
                 ->on('tbl_usuario')
                 ->restrictOnDelete();
-            $table->index(['auditoria_usuario_id', 'auditoria_created_at']);
-            $table->index(['auditoria_entidad', 'auditoria_entidad_id']);
-            $table->index(['auditoria_sub_modulo_id', 'auditoria_created_at']);
+            $table->index(['auditoria_usuario_id', 'auditoria_created_at'], 'auditoria_usuario_created_index');
+            $table->index(['auditoria_entidad', 'auditoria_entidad_id'], 'auditoria_entidad_index');
+            $table->index(['auditoria_sub_modulo_id', 'auditoria_created_at'], 'auditoria_submodulo_created_index');
         });
 
-        DB::unprepared("
-            CREATE TRIGGER tbl_auditoria_no_update
-            BEFORE UPDATE ON tbl_auditoria
-            BEGIN
-                SELECT RAISE(ABORT, 'La tabla tbl_auditoria es inmutable');
-            END;
-        ");
+        if (DB::getDriverName() === 'sqlite') {
+            DB::unprepared("
+                CREATE TRIGGER tbl_auditoria_no_update
+                BEFORE UPDATE ON tbl_auditoria
+                BEGIN
+                    SELECT RAISE(ABORT, 'La tabla tbl_auditoria es inmutable');
+                END;
+            ");
 
-        DB::unprepared("
-            CREATE TRIGGER tbl_auditoria_no_delete
-            BEFORE DELETE ON tbl_auditoria
-            BEGIN
-                SELECT RAISE(ABORT, 'La tabla tbl_auditoria es inmutable');
-            END;
-        ");
+            DB::unprepared("
+                CREATE TRIGGER tbl_auditoria_no_delete
+                BEFORE DELETE ON tbl_auditoria
+                BEGIN
+                    SELECT RAISE(ABORT, 'La tabla tbl_auditoria es inmutable');
+                END;
+            ");
+        } else {
+            DB::unprepared("
+                CREATE TRIGGER tbl_auditoria_no_update
+                BEFORE UPDATE ON tbl_auditoria
+                FOR EACH ROW
+                SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'La tabla tbl_auditoria es inmutable';
+            ");
+
+            DB::unprepared("
+                CREATE TRIGGER tbl_auditoria_no_delete
+                BEFORE DELETE ON tbl_auditoria
+                FOR EACH ROW
+                SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'La tabla tbl_auditoria es inmutable';
+            ");
+        }
     }
 
     /**

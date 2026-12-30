@@ -5,7 +5,7 @@
 ## Base
 
 - N1. Backend 100% Laravel: solo API, sin frontend ni dependencias Node.
-- N2. Stack: Laravel 13, PHP 8.6, SQLite y Laravel Sanctum.
+- N2. Stack: Laravel 13, PHP 8.6, MySQL (base compartida `erp_admin`) y Laravel Sanctum.
 - N3. Respetar ACID en toda operación de base de datos: usar `DB::transaction` cuando se escriban varios registros y dejar todo confirmado o revertido; sin estados parciales.
 - N4. Aplicar SOLID en todo el backend.
 
