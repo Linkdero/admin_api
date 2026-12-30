@@ -39,3 +39,5 @@
 - N18. Mantener este archivo breve: una regla concreta por línea.
 - N19. Registrar aquí las reglas que indique el usuario y respetarlas en todo el proyecto.
 - N20. Las tablas internas también cumplen N9–N11 (`tbl_migracion`, `tbl_personal_access_token`); sesión, caché y cola usan drivers `file`, `file` y `sync` para no crear tablas internas fuera de estándar.
+- N21. En columnas FK guardar solo el ID de la relación; no duplicar nombres ni descripciones de la tabla relacionada ni guardar padre e hijo juntos en la misma tabla.
+- N22. Toda acción administrativa se audita en `tbl_auditoria` (solo inserción, sin update/delete); el módulo se obtiene desde `auditoria_sub_modulo_id`.

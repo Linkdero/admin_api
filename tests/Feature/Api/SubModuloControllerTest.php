@@ -3,13 +3,27 @@
 namespace Tests\Feature\Api;
 
 use App\Models\Modulo\Modulo;
+use App\Models\Rol\Rol;
 use App\Models\SubModulo\SubModulo;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
 class SubModuloControllerTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected User $admin;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $rol = Rol::factory()->create(['rol_nombre' => 'admin']);
+        $this->admin = User::factory()->create(['usuario_rol_id' => $rol->rol_id]);
+        Sanctum::actingAs($this->admin, ['*']);
+    }
 
     public function test_get_sub_modulos_filters_by_module(): void
     {

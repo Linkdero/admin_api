@@ -2,6 +2,7 @@
 
 namespace App\Models\Modulo;
 
+use App\Models\Concerns\Auditable;
 use App\Models\SubModulo\SubModulo;
 use Database\Factories\Modulo\ModuloFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -10,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Modulo extends Model
 {
-    use HasFactory;
+    use Auditable, HasFactory;
 
     public const CREATED_AT = 'modulo_created_at';
 
@@ -29,6 +30,16 @@ class Modulo extends Model
     protected static function newFactory(): ModuloFactory
     {
         return ModuloFactory::new();
+    }
+
+    public function getAuditoriaSubModuloId(): ?int
+    {
+        return null;
+    }
+
+    public function getAuditoriaEtiqueta(): string
+    {
+        return "el módulo {$this->modulo_nombre}";
     }
 
     /**
