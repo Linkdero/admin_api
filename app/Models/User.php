@@ -14,7 +14,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
-#[Fillable(['usuario_rol_id', 'usuario_nombre', 'usuario_email', 'usuario_password'])]
+#[Fillable(['rol_id', 'usuario_nombre', 'usuario_email', 'usuario_password'])]
 #[Hidden(['usuario_password', 'usuario_remember_token'])]
 class User extends Authenticatable
 {
@@ -72,7 +72,7 @@ class User extends Authenticatable
      */
     public function rol(): BelongsTo
     {
-        return $this->belongsTo(Rol::class, 'usuario_rol_id', 'rol_id');
+        return $this->belongsTo(Rol::class, 'rol_id', 'rol_id');
     }
 
     /**

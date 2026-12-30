@@ -14,8 +14,8 @@ return new class extends Migration
     {
         Schema::create('tbl_auditoria', function (Blueprint $table) {
             $table->id('auditoria_id');
-            $table->unsignedBigInteger('auditoria_usuario_id')->nullable();
-            $table->unsignedBigInteger('auditoria_sub_modulo_id')->nullable();
+            $table->unsignedBigInteger('usuario_id')->nullable();
+            $table->unsignedBigInteger('sub_modulo_id')->nullable();
             $table->string('auditoria_entidad', 100)->nullable();
             $table->unsignedBigInteger('auditoria_entidad_id')->nullable();
             $table->string('auditoria_crud', 20);
@@ -29,13 +29,13 @@ return new class extends Migration
             $table->text('auditoria_user_agent')->nullable();
             $table->timestamp('auditoria_created_at')->useCurrent();
 
-            $table->foreign('auditoria_usuario_id')
+            $table->foreign('usuario_id')
                 ->references('usuario_id')
                 ->on('tbl_usuario')
                 ->restrictOnDelete();
-            $table->index(['auditoria_usuario_id', 'auditoria_created_at'], 'auditoria_usuario_created_index');
+            $table->index(['usuario_id', 'auditoria_created_at'], 'auditoria_usuario_created_index');
             $table->index(['auditoria_entidad', 'auditoria_entidad_id'], 'auditoria_entidad_index');
-            $table->index(['auditoria_sub_modulo_id', 'auditoria_created_at'], 'auditoria_submodulo_created_index');
+            $table->index(['sub_modulo_id', 'auditoria_created_at'], 'auditoria_submodulo_created_index');
         });
 
         if (DB::getDriverName() === 'sqlite') {

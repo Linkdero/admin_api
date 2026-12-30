@@ -60,7 +60,7 @@ class SubModuloSeeder extends Seeder
                 foreach ($items as $item) {
                     SubModulo::query()->updateOrCreate(
                         [
-                            'sub_modulo_modulo_id' => $modulo->modulo_id,
+                            'modulo_id' => $modulo->modulo_id,
                             'sub_modulo_nombre' => $item['sub_modulo_nombre'],
                         ],
                         $item,

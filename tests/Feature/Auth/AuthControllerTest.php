@@ -16,7 +16,7 @@ class AuthControllerTest extends TestCase
         $rol = Rol::factory()->create(['rol_nombre' => $nombreRol]);
 
         return User::factory()->create([
-            'usuario_rol_id' => $rol->rol_id,
+            'rol_id' => $rol->rol_id,
             'usuario_email' => $email,
         ]);
     }

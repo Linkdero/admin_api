@@ -47,8 +47,8 @@ class AuditoriaService
     public function setAuditoria(array $datos): Auditoria
     {
         return Auditoria::query()->create([
-            'auditoria_usuario_id' => $datos['auditoria_usuario_id'] ?? null,
-            'auditoria_sub_modulo_id' => $datos['auditoria_sub_modulo_id'] ?? null,
+            'usuario_id' => $datos['usuario_id'] ?? null,
+            'sub_modulo_id' => $datos['sub_modulo_id'] ?? null,
             'auditoria_entidad' => $datos['auditoria_entidad'] ?? null,
             'auditoria_entidad_id' => $datos['auditoria_entidad_id'] ?? null,
             'auditoria_crud' => $datos['auditoria_crud'],
@@ -67,7 +67,7 @@ class AuditoriaService
     public function getExisteLecturaReciente(int $usuarioId, string $ruta, string $metodo, int $segundos = 60): bool
     {
         return Auditoria::query()
-            ->where('auditoria_usuario_id', $usuarioId)
+            ->where('usuario_id', $usuarioId)
             ->where('auditoria_ruta', $ruta)
             ->where('auditoria_metodo_http', $metodo)
             ->where('auditoria_crud', 'LEER')
@@ -84,8 +84,8 @@ class AuditoriaService
 
         return Auditoria::query()
             ->with(['usuario', 'subModulo.modulo'])
-            ->when(! empty($filtros['usuario_id']), fn ($query) => $query->where('auditoria_usuario_id', $filtros['usuario_id']))
-            ->when(! empty($filtros['sub_modulo_id']), fn ($query) => $query->where('auditoria_sub_modulo_id', $filtros['sub_modulo_id']))
+            ->when(! empty($filtros['usuario_id']), fn ($query) => $query->where('usuario_id', $filtros['usuario_id']))
+            ->when(! empty($filtros['sub_modulo_id']), fn ($query) => $query->where('sub_modulo_id', $filtros['sub_modulo_id']))
             ->when(! empty($filtros['entidad']), fn ($query) => $query->where('auditoria_entidad', $filtros['entidad']))
             ->when(! empty($filtros['crud']), fn ($query) => $query->where('auditoria_crud', $filtros['crud']))
             ->when(! empty($filtros['fecha_inicio']), fn ($query) => $query->whereDate('auditoria_created_at', '>=', $filtros['fecha_inicio']))

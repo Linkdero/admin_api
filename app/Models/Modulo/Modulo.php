@@ -47,6 +47,6 @@ class Modulo extends Model
      */
     public function subModulos(): HasMany
     {
-        return $this->hasMany(SubModulo::class, 'sub_modulo_modulo_id', 'modulo_id');
+        return $this->hasMany(SubModulo::class, 'modulo_id', 'modulo_id');
     }
 }

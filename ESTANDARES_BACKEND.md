@@ -20,7 +20,7 @@
 
 - N9. Todas las tablas llevan prefijo `tbl_` y nombre singular en snake_case: `tbl_persona`, `tbl_empleado`, `tbl_inventario`.
 - N10. Cada columna se llama `{tabla_sin_tbl}_{campo}`: `tbl_persona.persona_primer_nombre`, `persona_primer_apellido`, `persona_descripcion`.
-- N11. Clave primaria: `{tabla_sin_tbl}_id` (`genero_id`). Clave foránea: `{tabla_sin_tbl}_{referencia}_id`; por ejemplo `tbl_persona.persona_genero_id` referencia a `tbl_genero.genero_id`.
+- N11. Clave primaria: `{tabla_sin_tbl}_id` (`genero_id`). Clave foránea: se llama igual que la PK de la tabla padre; por ejemplo `tbl_persona.genero_id` referencia a `tbl_genero.genero_id`.
 
 ## Entidades y carpetas
 
@@ -39,5 +39,5 @@
 - N18. Mantener este archivo breve: una regla concreta por línea.
 - N19. Registrar aquí las reglas que indique el usuario y respetarlas en todo el proyecto.
 - N20. Las tablas internas también cumplen N9–N11 (`tbl_migracion`, `tbl_personal_access_token`); sesión, caché y cola usan drivers `file`, `file` y `sync` para no crear tablas internas fuera de estándar.
-- N21. En columnas FK guardar solo el ID de la relación; no duplicar nombres ni descripciones de la tabla relacionada ni guardar padre e hijo juntos en la misma tabla.
-- N22. Toda acción administrativa se audita en `tbl_auditoria` (solo inserción, sin update/delete); el módulo se obtiene desde `auditoria_sub_modulo_id`.
+- N21. En columnas FK guardar solo el ID de la relación y nombrar la columna igual que la PK de la tabla padre; no duplicar nombres ni descripciones de la tabla relacionada ni guardar padre e hijo juntos en la misma tabla.
+- N22. Toda acción administrativa se audita en `tbl_auditoria` (solo inserción, sin update/delete); el módulo se obtiene desde `sub_modulo_id`.

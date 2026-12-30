@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('tbl_usuario', function (Blueprint $table) {
-            $table->unsignedBigInteger('usuario_rol_id')->nullable()->after('usuario_id');
-            $table->foreign('usuario_rol_id')->references('rol_id')->on('tbl_rol')->restrictOnDelete();
+            $table->unsignedBigInteger('rol_id')->nullable()->after('usuario_id');
+            $table->foreign('rol_id')->references('rol_id')->on('tbl_rol')->restrictOnDelete();
         });
     }
 
@@ -23,8 +23,8 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('tbl_usuario', function (Blueprint $table) {
-            $table->dropForeign(['usuario_rol_id']);
-            $table->dropColumn('usuario_rol_id');
+            $table->dropForeign(['rol_id']);
+            $table->dropColumn('rol_id');
         });
     }
 };

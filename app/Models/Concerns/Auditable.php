@@ -38,7 +38,7 @@ trait Auditable
         app(AuditoriaService::class)->setEventoPendiente([
             'auditoria_entidad' => $this->getTable(),
             'auditoria_entidad_id' => $this->getKey(),
-            'auditoria_sub_modulo_id' => $subModuloId,
+            'sub_modulo_id' => $subModuloId,
             'auditoria_crud' => $crud,
             'auditoria_descripcion' => $this->getAuditoriaDescripcion($crud),
             'auditoria_datos_antes' => $datosAntes,

@@ -21,7 +21,7 @@ class ModuloControllerTest extends TestCase
         parent::setUp();
 
         $rol = Rol::factory()->create(['rol_nombre' => 'admin']);
-        $this->admin = User::factory()->create(['usuario_rol_id' => $rol->rol_id]);
+        $this->admin = User::factory()->create(['rol_id' => $rol->rol_id]);
         Sanctum::actingAs($this->admin, ['*']);
     }
 
@@ -33,7 +33,7 @@ class ModuloControllerTest extends TestCase
             'modulo_icon' => 'ki-filled ki-book',
         ]);
         $subModulo = SubModulo::factory()->create([
-            'sub_modulo_modulo_id' => $modulo->modulo_id,
+            'modulo_id' => $modulo->modulo_id,
             'sub_modulo_nombre' => 'Entradas',
             'sub_modulo_icon' => 'ki-filled ki-notepad',
         ]);
@@ -53,7 +53,7 @@ class ModuloControllerTest extends TestCase
                         'sub_modulos' => [
                             [
                                 'sub_modulo_id' => $subModulo->sub_modulo_id,
-                                'sub_modulo_modulo_id' => $modulo->modulo_id,
+                                'modulo_id' => $modulo->modulo_id,
                                 'sub_modulo_nombre' => 'Entradas',
                                 'sub_modulo_icon' => 'ki-filled ki-notepad',
                             ],
@@ -146,7 +146,7 @@ class ModuloControllerTest extends TestCase
     public function test_set_eliminar_modulo_deletes_the_module_and_its_submodules(): void
     {
         $modulo = Modulo::factory()->create();
-        $subModulo = SubModulo::factory()->create(['sub_modulo_modulo_id' => $modulo->modulo_id]);
+        $subModulo = SubModulo::factory()->create(['modulo_id' => $modulo->modulo_id]);
 
         $response = $this->deleteJson('/api/modulos/setEliminarModulo', [
             'modulo_id' => $modulo->modulo_id,

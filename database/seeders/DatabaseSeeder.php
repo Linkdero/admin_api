@@ -27,15 +27,15 @@ class DatabaseSeeder extends Seeder
         $usuario = User::query()->firstOrCreate(
             ['usuario_email' => 'test@example.com'],
             [
-                'usuario_rol_id' => $rolAdmin->rol_id,
+                'rol_id' => $rolAdmin->rol_id,
                 'usuario_nombre' => 'Test User',
                 'usuario_password' => 'password',
                 'usuario_email_verified_at' => now(),
             ],
         );
 
-        if ($usuario->usuario_rol_id === null) {
-            $usuario->update(['usuario_rol_id' => $rolAdmin->rol_id]);
+        if ($usuario->rol_id === null) {
+            $usuario->update(['rol_id' => $rolAdmin->rol_id]);
         }
     }
 }

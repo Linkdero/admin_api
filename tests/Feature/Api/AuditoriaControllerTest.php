@@ -22,7 +22,7 @@ class AuditoriaControllerTest extends TestCase
         parent::setUp();
 
         $rol = Rol::factory()->create(['rol_nombre' => 'admin']);
-        $this->admin = User::factory()->create(['usuario_rol_id' => $rol->rol_id]);
+        $this->admin = User::factory()->create(['rol_id' => $rol->rol_id]);
         Sanctum::actingAs($this->admin, ['*']);
     }
 
@@ -39,7 +39,7 @@ class AuditoriaControllerTest extends TestCase
 
         $auditoria = Auditoria::query()->firstOrFail();
 
-        $this->assertSame($this->admin->usuario_id, $auditoria->auditoria_usuario_id);
+        $this->assertSame($this->admin->usuario_id, $auditoria->usuario_id);
         $this->assertSame('CREAR', $auditoria->auditoria_crud);
         $this->assertSame('tbl_modulo', $auditoria->auditoria_entidad);
         $this->assertSame($moduloId, $auditoria->auditoria_entidad_id);
@@ -89,7 +89,7 @@ class AuditoriaControllerTest extends TestCase
         ])->json('data.modulo_id');
 
         $subModuloId = $this->postJson('/api/sub_modulos/setSubModulo', [
-            'sub_modulo_modulo_id' => $moduloId,
+            'modulo_id' => $moduloId,
             'sub_modulo_nombre' => 'Entradas',
             'sub_modulo_icon' => 'ki-filled ki-notepad',
         ])->assertCreated()->json('data.sub_modulo_id');
@@ -100,7 +100,7 @@ class AuditoriaControllerTest extends TestCase
             ->firstOrFail();
 
         $this->assertSame($subModuloId, $auditoria->auditoria_entidad_id);
-        $this->assertSame($subModuloId, $auditoria->auditoria_sub_modulo_id);
+        $this->assertSame($subModuloId, $auditoria->sub_modulo_id);
         $this->assertSame('Creó el submódulo Entradas', $auditoria->auditoria_descripcion);
     }
 

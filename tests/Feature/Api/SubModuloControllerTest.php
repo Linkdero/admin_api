@@ -21,7 +21,7 @@ class SubModuloControllerTest extends TestCase
         parent::setUp();
 
         $rol = Rol::factory()->create(['rol_nombre' => 'admin']);
-        $this->admin = User::factory()->create(['usuario_rol_id' => $rol->rol_id]);
+        $this->admin = User::factory()->create(['rol_id' => $rol->rol_id]);
         Sanctum::actingAs($this->admin, ['*']);
     }
 
@@ -30,11 +30,11 @@ class SubModuloControllerTest extends TestCase
         $moduloBlog = Modulo::factory()->create(['modulo_nombre' => 'Blog']);
         $moduloUsuarios = Modulo::factory()->create(['modulo_nombre' => 'Usuarios']);
         $subModulo = SubModulo::factory()->create([
-            'sub_modulo_modulo_id' => $moduloBlog->modulo_id,
+            'modulo_id' => $moduloBlog->modulo_id,
             'sub_modulo_nombre' => 'Entradas',
         ]);
         SubModulo::factory()->create([
-            'sub_modulo_modulo_id' => $moduloUsuarios->modulo_id,
+            'modulo_id' => $moduloUsuarios->modulo_id,
             'sub_modulo_nombre' => 'Usuarios',
         ]);
 
@@ -51,7 +51,7 @@ class SubModuloControllerTest extends TestCase
         $modulo = Modulo::factory()->create(['modulo_nombre' => 'Blog']);
 
         $response = $this->postJson('/api/sub_modulos/setSubModulo', [
-            'sub_modulo_modulo_id' => $modulo->modulo_id,
+            'modulo_id' => $modulo->modulo_id,
             'sub_modulo_nombre' => 'Categorías',
             'sub_modulo_descripcion' => 'Categorías de entradas.',
             'sub_modulo_icon' => 'ki-filled ki-folder',
@@ -62,7 +62,7 @@ class SubModuloControllerTest extends TestCase
                 'status' => 201,
                 'message' => 'Recurso creado',
                 'data' => [
-                    'sub_modulo_modulo_id' => $modulo->modulo_id,
+                    'modulo_id' => $modulo->modulo_id,
                     'sub_modulo_nombre' => 'Categorías',
                     'sub_modulo_descripcion' => 'Categorías de entradas.',
                     'sub_modulo_icon' => 'ki-filled ki-folder',
@@ -71,7 +71,7 @@ class SubModuloControllerTest extends TestCase
             ]);
 
         $this->assertDatabaseHas('tbl_sub_modulo', [
-            'sub_modulo_modulo_id' => $modulo->modulo_id,
+            'modulo_id' => $modulo->modulo_id,
             'sub_modulo_nombre' => 'Categorías',
         ]);
     }
@@ -79,7 +79,7 @@ class SubModuloControllerTest extends TestCase
     public function test_set_sub_modulo_validates_module_and_required_fields(): void
     {
         $response = $this->postJson('/api/sub_modulos/setSubModulo', [
-            'sub_modulo_modulo_id' => 999999,
+            'modulo_id' => 999999,
         ]);
 
         $response->assertUnprocessable()
@@ -91,7 +91,7 @@ class SubModuloControllerTest extends TestCase
                 'status',
                 'message',
                 'data' => [
-                    'errors' => ['sub_modulo_modulo_id', 'sub_modulo_nombre', 'sub_modulo_icon'],
+                    'errors' => ['modulo_id', 'sub_modulo_nombre', 'sub_modulo_icon'],
                 ],
             ]);
     }
@@ -100,13 +100,13 @@ class SubModuloControllerTest extends TestCase
     {
         $modulo = Modulo::factory()->create(['modulo_nombre' => 'Blog']);
         $subModulo = SubModulo::factory()->create([
-            'sub_modulo_modulo_id' => $modulo->modulo_id,
+            'modulo_id' => $modulo->modulo_id,
             'sub_modulo_nombre' => 'Entradas',
         ]);
 
         $response = $this->putJson('/api/sub_modulos/setSubModulo', [
             'sub_modulo_id' => $subModulo->sub_modulo_id,
-            'sub_modulo_modulo_id' => $modulo->modulo_id,
+            'modulo_id' => $modulo->modulo_id,
             'sub_modulo_nombre' => 'Publicaciones',
             'sub_modulo_descripcion' => 'Publicaciones del blog.',
             'sub_modulo_icon' => 'ki-filled ki-notepad',

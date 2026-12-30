@@ -22,7 +22,7 @@ class SubModulo extends Model
     protected $primaryKey = 'sub_modulo_id';
 
     protected $fillable = [
-        'sub_modulo_modulo_id',
+        'modulo_id',
         'sub_modulo_nombre',
         'sub_modulo_descripcion',
         'sub_modulo_icon',
@@ -48,6 +48,6 @@ class SubModulo extends Model
      */
     public function modulo(): BelongsTo
     {
-        return $this->belongsTo(Modulo::class, 'sub_modulo_modulo_id', 'modulo_id');
+        return $this->belongsTo(Modulo::class, 'modulo_id', 'modulo_id');
     }
 }

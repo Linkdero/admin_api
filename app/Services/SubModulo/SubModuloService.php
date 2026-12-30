@@ -15,7 +15,7 @@ class SubModuloService
     public function getSubModulos(?int $moduloId = null): Collection
     {
         return SubModulo::query()
-            ->when($moduloId, fn ($query) => $query->where('sub_modulo_modulo_id', $moduloId))
+            ->when($moduloId, fn ($query) => $query->where('modulo_id', $moduloId))
             ->orderBy('sub_modulo_nombre')
             ->get();
     }
@@ -32,7 +32,7 @@ class SubModuloService
     {
         return DB::transaction(function () use ($data): SubModulo {
             $attributes = Arr::only($data, [
-                'sub_modulo_modulo_id',
+                'modulo_id',
                 'sub_modulo_nombre',
                 'sub_modulo_descripcion',
                 'sub_modulo_icon',

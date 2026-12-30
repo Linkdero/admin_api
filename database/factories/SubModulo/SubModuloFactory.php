@@ -21,7 +21,7 @@ class SubModuloFactory extends Factory
     public function definition(): array
     {
         return [
-            'sub_modulo_modulo_id' => Modulo::factory(),
+            'modulo_id' => Modulo::factory(),
             'sub_modulo_nombre' => fake()->unique()->words(2, true),
             'sub_modulo_descripcion' => fake()->sentence(),
             'sub_modulo_icon' => 'ki-filled ki-folder',

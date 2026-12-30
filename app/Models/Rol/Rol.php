@@ -35,6 +35,6 @@ class Rol extends Model
      */
     public function usuarios(): HasMany
     {
-        return $this->hasMany(User::class, 'usuario_rol_id', 'rol_id');
+        return $this->hasMany(User::class, 'rol_id', 'rol_id');
     }
 }

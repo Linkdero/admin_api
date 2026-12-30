@@ -16,8 +16,8 @@ class Auditoria extends Model
     protected $primaryKey = 'auditoria_id';
 
     protected $fillable = [
-        'auditoria_usuario_id',
-        'auditoria_sub_modulo_id',
+        'usuario_id',
+        'sub_modulo_id',
         'auditoria_entidad',
         'auditoria_entidad_id',
         'auditoria_crud',
@@ -49,7 +49,7 @@ class Auditoria extends Model
      */
     public function usuario(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'auditoria_usuario_id', 'usuario_id');
+        return $this->belongsTo(User::class, 'usuario_id', 'usuario_id');
     }
 
     /**
@@ -57,6 +57,6 @@ class Auditoria extends Model
      */
     public function subModulo(): BelongsTo
     {
-        return $this->belongsTo(SubModulo::class, 'auditoria_sub_modulo_id', 'sub_modulo_id');
+        return $this->belongsTo(SubModulo::class, 'sub_modulo_id', 'sub_modulo_id');
     }
 }

@@ -54,8 +54,8 @@ class AuditAdministrativeRequest
     private function getDatosBase(Request $request, Response $response, int $usuarioId): array
     {
         return [
-            'auditoria_usuario_id' => $usuarioId,
-            'auditoria_sub_modulo_id' => null,
+            'usuario_id' => $usuarioId,
+            'sub_modulo_id' => null,
             'auditoria_entidad' => null,
             'auditoria_entidad_id' => null,
             'auditoria_crud' => $this->getCrudDesdeMetodo($request->method()),
@@ -114,7 +114,7 @@ class AuditAdministrativeRequest
             : null;
 
         return array_merge($this->getDatosBase($request, $response, $usuarioId), [
-            'auditoria_sub_modulo_id' => $subModuloId,
+            'sub_modulo_id' => $subModuloId,
             'auditoria_entidad' => $entidad,
             'auditoria_entidad_id' => $entidadId,
             'auditoria_crud' => 'LEER',
