@@ -29,7 +29,7 @@ return new class extends Migration
             $table->text('auditoria_user_agent')->nullable();
             $table->timestamp('auditoria_created_at')->useCurrent();
 
-            $table->foreign('usuario_id')
+            $table->foreign('usuario_id', 'fk_auditoria_usuario')
                 ->references('usuario_id')
                 ->on('tbl_usuario')
                 ->restrictOnDelete();

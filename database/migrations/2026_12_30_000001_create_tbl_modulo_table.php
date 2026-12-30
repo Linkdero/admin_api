@@ -13,11 +13,13 @@ return new class extends Migration
     {
         Schema::create('tbl_modulo', function (Blueprint $table) {
             $table->id('modulo_id');
-            $table->string('modulo_nombre')->unique();
+            $table->string('modulo_nombre');
             $table->text('modulo_descripcion')->nullable();
             $table->string('modulo_icon');
             $table->timestamp('modulo_created_at')->nullable();
             $table->timestamp('modulo_updated_at')->nullable();
+
+            $table->unique('modulo_nombre', 'modulo_nombre_unique');
         });
     }
 

@@ -24,7 +24,7 @@ return new class extends Migration
                 ['modulo_id', 'sub_modulo_nombre'],
                 'sub_modulo_nombre_unique',
             );
-            $table->foreign('modulo_id')
+            $table->foreign('modulo_id', 'fk_submodulo_modulo')
                 ->references('modulo_id')
                 ->on('tbl_modulo')
                 ->cascadeOnDelete();

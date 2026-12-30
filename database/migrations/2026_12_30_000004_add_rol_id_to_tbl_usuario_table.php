@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::table('tbl_usuario', function (Blueprint $table) {
             $table->unsignedBigInteger('rol_id')->nullable()->after('usuario_id');
-            $table->foreign('rol_id')->references('rol_id')->on('tbl_rol')->restrictOnDelete();
+            $table->foreign('rol_id', 'fk_usuario_rol')->references('rol_id')->on('tbl_rol')->restrictOnDelete();
         });
     }
 
@@ -23,7 +23,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('tbl_usuario', function (Blueprint $table) {
-            $table->dropForeign(['rol_id']);
+            $table->dropForeign('fk_usuario_rol');
             $table->dropColumn('rol_id');
         });
     }
