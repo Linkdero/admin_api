@@ -39,6 +39,9 @@ class SetSubModuloRequest extends FormRequest
             'sub_modulo_nombre' => ['required', 'string', 'max:255', $uniqueNombre],
             'sub_modulo_descripcion' => ['nullable', 'string'],
             'sub_modulo_icon' => ['required', 'string', 'max:255'],
+            'sub_modulo_ruta' => ['nullable', 'string', 'max:255'],
+            'sub_modulo_orden' => ['nullable', 'integer', 'min:0'],
+            'sub_modulo_activo' => ['nullable', 'boolean'],
         ];
     }
 }

@@ -26,7 +26,18 @@ class SubModulo extends Model
         'sub_modulo_nombre',
         'sub_modulo_descripcion',
         'sub_modulo_icon',
+        'sub_modulo_ruta',
+        'sub_modulo_orden',
+        'sub_modulo_activo',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'sub_modulo_orden' => 'integer',
+            'sub_modulo_activo' => 'boolean',
+        ];
+    }
 
     protected static function newFactory(): SubModuloFactory
     {

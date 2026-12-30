@@ -25,6 +25,9 @@ class SubModuloFactory extends Factory
             'sub_modulo_nombre' => fake()->unique()->words(2, true),
             'sub_modulo_descripcion' => fake()->sentence(),
             'sub_modulo_icon' => 'ki-filled ki-folder',
+            'sub_modulo_ruta' => null,
+            'sub_modulo_orden' => 0,
+            'sub_modulo_activo' => true,
         ];
     }
 }

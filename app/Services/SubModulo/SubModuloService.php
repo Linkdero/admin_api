@@ -36,6 +36,9 @@ class SubModuloService
                 'sub_modulo_nombre',
                 'sub_modulo_descripcion',
                 'sub_modulo_icon',
+                'sub_modulo_ruta',
+                'sub_modulo_orden',
+                'sub_modulo_activo',
             ]);
 
             if (! empty($data['sub_modulo_id'])) {
