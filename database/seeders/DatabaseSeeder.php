@@ -23,5 +23,10 @@ class DatabaseSeeder extends Seeder
                 'usuario_email_verified_at' => now(),
             ],
         );
+
+        $this->call([
+            ModuloSeeder::class,
+            SubModuloSeeder::class,
+        ]);
     }
 }

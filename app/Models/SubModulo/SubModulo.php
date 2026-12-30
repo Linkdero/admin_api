@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Models\SubModulo;
+
+use App\Models\Modulo\Modulo;
+use Database\Factories\SubModulo\SubModuloFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class SubModulo extends Model
+{
+    use HasFactory;
+
+    public const CREATED_AT = 'sub_modulo_created_at';
+
+    public const UPDATED_AT = 'sub_modulo_updated_at';
+
+    protected $table = 'tbl_sub_modulo';
+
+    protected $primaryKey = 'sub_modulo_id';
+
+    protected $fillable = [
+        'sub_modulo_modulo_id',
+        'sub_modulo_nombre',
+        'sub_modulo_descripcion',
+        'sub_modulo_icon',
+    ];
+
+    protected static function newFactory(): SubModuloFactory
+    {
+        return SubModuloFactory::new();
+    }
+
+    /**
+     * @return BelongsTo<Modulo, $this>
+     */
+    public function modulo(): BelongsTo
+    {
+        return $this->belongsTo(Modulo::class, 'sub_modulo_modulo_id', 'modulo_id');
+    }
+}

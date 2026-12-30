@@ -1,0 +1,41 @@
+<?php
+
+namespace App\Models\Modulo;
+
+use App\Models\SubModulo\SubModulo;
+use Database\Factories\Modulo\ModuloFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Modulo extends Model
+{
+    use HasFactory;
+
+    public const CREATED_AT = 'modulo_created_at';
+
+    public const UPDATED_AT = 'modulo_updated_at';
+
+    protected $table = 'tbl_modulo';
+
+    protected $primaryKey = 'modulo_id';
+
+    protected $fillable = [
+        'modulo_nombre',
+        'modulo_descripcion',
+        'modulo_icon',
+    ];
+
+    protected static function newFactory(): ModuloFactory
+    {
+        return ModuloFactory::new();
+    }
+
+    /**
+     * @return HasMany<SubModulo, $this>
+     */
+    public function subModulos(): HasMany
+    {
+        return $this->hasMany(SubModulo::class, 'sub_modulo_modulo_id', 'modulo_id');
+    }
+}
