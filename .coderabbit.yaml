@@ -1,0 +1,121 @@
+language: es
+tone_instructions: "Responde en español, con retroalimentación directa y técnica. Prioriza errores de seguridad, autorización, lógica de negocio, validaciones, transacciones y pruebas sobre preferencias de estilo. Señala solo problemas accionables."
+early_access: false
+
+reviews:
+  profile: chill
+  request_changes_workflow: false
+  high_level_summary: true
+  high_level_summary_placeholder: "@coderabbitai summary"
+  auto_title_placeholder: "@coderabbitai title"
+  review_status: true
+  commit_status: true
+  fail_commit_status: false
+  collapse_walkthrough: false
+  changed_files_summary: true
+  sequence_diagrams: true
+  estimate_code_review_effort: true
+  assess_linked_issues: true
+  related_issues: true
+  related_prs: true
+  suggested_labels: true
+  auto_apply_labels: false
+  suggested_reviewers: false
+  auto_assign_reviewers: false
+  poem: false
+  abort_on_close: true
+  disable_cache: false
+
+  auto_review:
+    enabled: true
+    auto_incremental_review: true
+    drafts: false
+    ignore_title_keywords:
+      - "WIP"
+      - "Draft"
+      - "DO NOT MERGE"
+
+  finishing_touches:
+    unit_tests:
+      enabled: true
+    simplify:
+      enabled: false
+
+  pre_merge_checks:
+    title:
+      mode: warning
+      requirements: "Título claro y conciso, idealmente con prefijo convencional (feat, fix, refactor, test, docs, chore)."
+    description:
+      mode: warning
+    issue_assessment:
+      mode: warning
+
+  path_filters:
+    - "!vendor/**"
+    - "!storage/**"
+    - "!node_modules/**"
+    - "!bootstrap/cache/**"
+    - "!public/uploads/**"
+    - "!database/*.sqlite"
+    - "!.env*"
+    - "!composer.lock"
+
+  path_instructions:
+    - path: "app/**/*.php"
+      instructions: |
+        Revisa código Laravel del panel administrativo ERP.
+        - Mantén la arquitectura Controller -> FormRequest -> Service -> Model.
+        - Verifica autorización con Sanctum y RBAC: roles admin, editor y lector; submodules por usuario. No permitas que un editor o lector acceda a funciones exclusivas de administrador.
+        - No expongas datos sensibles, tokens, contraseñas ni variables de entorno.
+        - Respeta el contrato de respuestas JSON existente y el manejo de errores 422/403/404.
+        - Las operaciones que modifican varias tablas deben usar transacciones.
+        - Sigue las convenciones de base de datos: tablas `tbl_` en singular snake_case, PK `{tabla}_id`, FK con el nombre de la PK padre, índices y constraints explícitos.
+        - Señala posibles inyecciones SQL, mass assignment, validaciones faltantes y regresiones de auditoría.
+    - path: "app/Http/Requests/**/*.php"
+      instructions: |
+        Verifica que todas las reglas de validación sean estrictas, con tipos, longitudes máximas y `exists` cuando corresponda. Revisa que los mensajes sean claros y que las reglas específicas de creación/edición/eliminación no se mezclen incorrectamente.
+    - path: "app/Services/**/*.php"
+      instructions: |
+        Revisa lógica de negocio, transacciones, consultas eficientes y manejo de excepciones de dominio. No debe haber lógica de presentación ni acceso directo a `request()` dentro de los servicios.
+    - path: "app/Models/**/*.php"
+      instructions: |
+        Verifica relaciones Eloquent, casts, fillable/guarded, scopes y uso correcto de soft deletes cuando aplique. Evita consultas N+1 en listados.
+    - path: "routes/**/*.php"
+      instructions: |
+        Comprueba que cada ruta tenga el middleware de autenticación y rol correcto. Señala endpoints que queden públicos por error.
+    - path: "tests/**/*.php"
+      instructions: |
+        Revisa que las pruebas cubran casos felices y de error, permisos, validaciones y cambios de contrato. Las pruebas usan SQLite en memoria; no deben depender de MySQL ni de datos externos.
+    - path: "database/migrations/**/*.php"
+      instructions: |
+        Revisa nombres de tablas/columnas/índices/FKs, tipos de datos, valores por defecto y compatibilidad con MySQL. Señala migraciones destructivas sin estrategia de rollback.
+
+  tools:
+    phpstan:
+      enabled: false
+    phpcs:
+      enabled: false
+    gitleaks:
+      enabled: true
+    trufflehog:
+      enabled: false
+    semgrep:
+      enabled: true
+    osvScanner:
+      enabled: true
+    dotenvLint:
+      enabled: true
+    github-checks:
+      enabled: true
+    actionlint:
+      enabled: true
+    shellcheck:
+      enabled: false
+    markdownlint:
+      enabled: false
+    yamllint:
+      enabled: true
+
+chat:
+  auto_reply: true
+  art: false
